@@ -693,3 +693,47 @@ Step2:POM FrameWork
 -----
 Divide Locators , Actions [POM][.ts]
 URL ,TestData in your Script[spec.ts]
+
+API:Application Programming Interface
+---
+Mediator 
+Developer->Deploy->Server[Common Repo]
+
+To test the developers developed app is working according to client requirements or not.
+Quality App:
+Defect App:
+By using UI:Functional: 
+Manual[No Tools]->Automation[Playwright]
+ 
+Direct Server:Functional
+
+Functional:UI and Server
+
+Client-Server:
+------------
+Request->Process->Response
+CRUD:Create Retrieve Update Delete
+
+POST:
+GET:
+PUT:
+PATCH:
+DELETE:
+
+Status Code and Status Line:
+------------------------
+1xx:Informational 
+2xx:Positive OutPut:Success 200:OK 201:Created 204:NoContent 
+4xx:Error from User Input 
+5xx:Server Side Error
+
+Employee Management System:Example Server
+-----------------------
+BaseURL:https://qualitythoughtnew-employee-api.onrender.com
+EndPoints:/employees, /22
+
+PostMan:Request Body[Input][Post,Put,Patch] and Response Body[Output] 
+
+
+
+
