@@ -729,10 +729,60 @@ Status Code and Status Line:
 
 Employee Management System:Example Server
 -----------------------
-BaseURL:https://qualitythoughtnew-employee-api.onrender.com
+BaseURL:https://qualitythoughtnew-employee-api.onrender.com/employees/21
 EndPoints:/employees, /22
 
 PostMan:Request Body[Input][Post,Put,Patch] and Response Body[Output] 
+
+JSON External File
+Path & Query Parameters
+Request Headers & Cookies
+Pagination
+Filtering 
+Sorting 
+
+JSON Schema Validation
+File Upload and Download
+Serialization:POJO[Plain Old Java Object] to JSON 
+De-Serialization:JSON to POJO
+ 
+
+'https://employee-crud-api-1ubt.onrender.com/employees/24'
+Here:
+https://employee-crud-api-1ubt.onrender.com:Base URL
+/employees:EndPoint
+/21: Path Parameter
+'2024'
+
+https://www.browserstack.com/
+https://www.browserstack.com/live
+https://www.browserstack.com/automate
+https://www.browserstack.com/app-live
+
+Query Parameters:
+---------------
+https://www.amazon.in/s?k=mobiles&crid=1XV44GJYZ68PC&sprefix=mobiles%2Caps%2C288&ref=nb_sb_noss_2
+
+Request Headers & Cookies
+
+Aaa9EJoufWA-gadaTGVgQvvOT08f3bBYfX2ywKanuXHqdbxcPQkh_1OvM9o
+
+Aaa9EJoufWA-gadaTGVgQvvOT08f3bBYfX2ywKanuXHqdbxcPQkh_1OvM9o
+
+__Secure-STRP=ABNhA6gWrFdUAXvH05mIkQd-baOd6rlSOWpv56oFK5Um-2rdzEwPNeCY706NcVx12XqRLi-vGUpUqE0rH9sYv2Ws8P3W_7qDvZK0; expires=Fri, 04-Dec-2026 05:03:28 GMT; path=/; domain=.google.com; Secure; SameSite=strict
+SEARCH_SAMESITE=CgQIt6IB; expires=Wed, 02-Jun-2027 04:58:28 GMT; path=/; domain=.google.com; SameSite=strict
+
+AEC=Aaa9EJpRgQu8KMDR2loqpsNKt_ZbiNR8LqU2Yu1AlswuHYj2jzemjoaBkQ; expires=Wed, 02-Jun-2027 04:58:28 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax
+-
+Aaa9EJoufWA-gadaTGVgQvvOT08f3bBYfX2ywKanuXHqdbxcPQkh_1OvM9o
+
+Aaa9EJqw-149SrlqnLjQBg7DUQ85oLOjmjLoPf_8xGGO77awPGMV0023Af0; expires=Wed, 02-Jun-2027 05:03:16 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax\n
+
+NID=CvIBCAESpAEBM9Aglwri5jVsYKM72gv9ORl1epU24Osw8GdpvRDGGqfu2ha6rBtt0kgBP_T7LsjzJ382CW_XdTNgon9aR8uh-B5GUHZzh9Blwo_gugNxiQUgr0R8oKNe5HA2xueuxj3vkhrb923621GGaauYgw27miiPAl00k_At8hD9nkCBTVWVBgz3-BGPjXP3p_X7E4XsTG28mO8eA23GlM0p09bzQOhvOygBMkUBcEpCz5E-TFIEFmBi7G1GGiOjAIDTCj0i7ytIaSBOCxgKTaneHhKKeM0voj8QgMGZQpxU8kT5z4tZeU2ZOyIdO7rM2wk; expires=Sat, 05-Jun-2027 04:58:28 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=none
+
+Pagination
+Filtering 
+Sorting 
 
 
 
