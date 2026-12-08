@@ -1,0 +1,252 @@
+Command					Purpose
+npm init playwright@latest		Initialize Playwright project
+npm install -D @cucumber/cucumber	Install Cucumber BDD
+npm install -D typescript@6.0.3		Install TypeScript compiler
+npm install -D ts-node			Execute TypeScript files directly
+npm install -D @types/node		Install Node.js type definitions
+Add Cucumber plugin in vs-code
+=======================
+Inside D:\SampBDD, create the following folders:
+SampBDD
+features
+
+Create Feature File: Login.feature
+Feature: SwagLabs Login
+  Scenario: User logs in successfully
+    Given the user is on the SwagLabs login page
+    When the user enters username "standard_user"
+    And the user enters password "secret_sauce"
+    And the user clicks the Login button
+    Then the user should be logged into SwagLabs
+====================
+Configure Cucumber to execute TypeScript
+Create a file named cucumber.cjs in your project root (D:\SampBDD).
+Add this configuration:
+
+module.exports = {
+  default: {
+    requireModule: ["ts-node/register"],
+    require: ["step-definitions/**/*.ts"],
+    format: ["progress"],
+    publishQuiet: true
+  }
+};
+=====================
+Open package.json and add this script inside "scripts":
+For example:
+"scripts": {
+  "bdd": "cucumber-js --format html:reports/BDD-Report.html"
+}
+=============
+First create the step-definition file: step-definitions/swaglogin.spec.ts. 
+Run: npx cucumber-js features/login.feature
+Run the feature file. It will generate empty methods."
+=================
+Folder Structure:
+D:\SampBDD
+│
+├── features
+│   └── login.feature
+│
+├── step-definitions
+│   └── swaglogin.spec.ts
+│
+├── reports
+│
+├── cucumber.cjs
+└── package.json
+=======================
+Implemented script:
+
+import { Given, When, Then, setDefaultTimeout } from '@cucumber/cucumber';
+import { chromium, Browser, Page, expect } from '@playwright/test';
+
+setDefaultTimeout(30000);
+
+let browser: Browser;
+let page: Page;
+
+// Given - Launch browser and open SwagLabs
+Given('the user is on the SwagLabs login page', async function () {
+
+    browser = await chromium.launch({
+        headless: false
+    });
+
+    const context = await browser.newContext();
+
+    page = await context.newPage();
+
+    await page.goto('https://www.saucedemo.com/');
+
+});
+
+// When - Enter username
+When('the user enters username {string}', async function (username: string) {
+
+    await page.locator('#user-name').fill(username);
+
+});
+
+// When - Enter password
+When('the user enters password {string}', async function (password: string) {
+
+    await page.locator('#password').fill(password);
+
+});
+
+// When - Click Login button
+When('the user clicks the Login button', async function () {
+
+    await page.locator('#login-button').click();
+
+});
+
+// Then - Verify successful login
+Then('the user should be logged into SwagLabs', async function () {
+
+    await expect(page).toHaveURL(/inventory.html/);
+
+    await expect(page.locator('.title')).toHaveText('Products');
+
+    console.log('SwagLabs login successful');
+
+    await browser.close();
+
+});
+====================
+Run Execution Command after adding Script[Without Reports]
+npx cucumber-js features/login.feature 
+============================
+For HTML Report:
+Step 1: Create reports folder
+Inside your project root, create a folder named: reports
+Run this Command: 
+npx cucumber-js features/login.feature --format html:reports/BDD-Report.html
+Cucumber generates the HTML report file automatically at the specified location.
+After successful execution, open the report:
+start reports/BDD-Report.html
+
+------------------
+Scenario Outline
+
+Feature: SwagLabs Login using Scenario Outline
+
+  Scenario Outline: Login with different users
+
+    Given the user opens the SwagLabs application
+    When the user provides username "<username>"
+    And the user provides password "<password>"
+    And the user clicks on login button
+    Then the user should get the login result
+
+    Examples:
+      | username                | password         |
+      | standard_user            | secret_sauce      |
+      | problem_user             | secret_sauce      |
+      | performance_glitch_user  | secret_sauce      |
+      | invalid_user             | invalid_password |
+      | standard_user            | wrong_password   |
+      |                           |                  |
+===============
+Run this feature it generates un-implemented methods
+npx cucumber-js features/loginoutline.feature
+
+=========================
+
+import { Given, When, Then, setDefaultTimeout } from '@cucumber/cucumber';
+import { chromium, Browser, Page, expect } from '@playwright/test';
+
+setDefaultTimeout(30000);
+
+let browser: Browser;
+let page: Page;
+
+// Given - Launch browser and open SwagLabs
+Given('the user opens the SwagLabs application', async function () {
+
+    browser = await chromium.launch({
+        headless: false
+    });
+
+    const context = await browser.newContext();
+
+    page = await context.newPage();
+
+    await page.goto('https://www.saucedemo.com/');
+
+});
+
+// When - Enter username
+When('the user provides username {string}', async function (username: string) {
+
+    await page.locator('#user-name').fill(username);
+
+});
+
+// When - Enter password
+When('the user provides password {string}', async function (password: string) {
+
+    await page.locator('#password').fill(password);
+
+});
+
+// When - Click Login button
+When('the user clicks on login button', async function () {
+
+    await page.locator('#login-button').click();
+
+});
+
+// Then - Verify login result
+Then('the user should get the login result', async function () {
+
+    const errorMessage = page.locator('[data-test="error"]');
+
+    await page.waitForTimeout(2000);
+
+    if (page.url().includes('inventory.html')) {
+
+        await expect(page.locator('.title')).toHaveText('Products');
+
+        console.log('Login successful');
+
+    } else {
+
+        await expect(errorMessage).toBeVisible();
+
+        console.log('Login unsuccessful - Error message displayed');
+
+    }
+
+    await browser.close();
+
+});
+=====================
+Run all features
+npm run bdd
+npx cucumber-js features/loginoutline.feature
+npx cucumber-js features/loginoutline.feature --format html:reports/BDD-Report.html
+start reports/BDD-Report.html
+---------------
+Reports
+Step 1: Create reports folder
+Inside your project root D:\BDD, create a folder named:
+reports
+Step 2: Create HTML report file
+Inside the reports folder, create an HTML file:
+BDD-Report.html
+Step 3: Update package.json
+Open package.json and update the scripts section:
+
+"scripts": {
+  "bdd": "cucumber-js --format html:reports/BDD-Report.html",
+  "login": "cucumber-js features/login.feature --format html:reports/BDD-Report.html",
+  "outline": "cucumber-js features/loginoutline.feature --format html:reports/BDD-Report.html"
+}
+Step 4: Execute the Scenario Outline
+Open the terminal in D:\BDD and execute:
+npm run outline
+Step 7: Open HTML Report
+After execution, run:
+start reports/BDD-Report.html

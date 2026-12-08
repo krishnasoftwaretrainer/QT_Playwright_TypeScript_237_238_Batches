@@ -1,0 +1,20 @@
+{
+  "name": "qt_237_238_bddcucumber",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "bdd": "cucumber-js --format html:reports/BDD-Report.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

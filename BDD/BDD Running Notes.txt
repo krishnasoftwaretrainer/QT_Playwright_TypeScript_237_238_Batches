@@ -1,0 +1,72 @@
+Playwright supports for:
+1.Hybrid FrameWork
+2.API Automation
+3.BDD Cucumber Framework
+Step1:Configuration
+Step2:Feature File[Gherkin Language]
+Step3:Step Definitions[Automation Script]
+Step4:Test Runner & Reports:
+
+Behaviour Driven Development:
+
+Manual TestCases:Requirements:Simple English
+Hybrid:Script Based 
+Manual TestCases-->Automation Script[JS/TS]->ATE/SDET
+
+Business Analyst:Clear Knowledge on your Requirements
+
+Requirements-->Automation Script[JS/TS]->ATE/SDET
+
+Requirements/MTC-->Features[Gherkin Language] ->Simple/Plain English Language
+
+Some predefine keywords.
+Scenario ScenarioOutLine Feature
+Given When And Then 
+
+Open Browser[Chromium/Firefox/WebKit]
+Enter the build URL 
+Enter valid Username
+Enter valid password
+Click on Login 
+Validate the Products/inventory page 
+
+swagvalidlogin.feature
+Feature:Swag Labs Login Validation
+Scenario:SwagLabs Valid Login
+Given User is on SwagLabs Login page 
+When User enters the valid username<standard_user>
+And User enters the valid password<secret_sauce>
+And User clicks on Login button
+Then User should redirect to inventory page 
+
+When('User enters the valid username<standard_user>')
+{
+const username=page.locator('');
+username.fill(user1);
+}
+
+And('User enters the valid password<password1>')
+{
+const password=page.locator('');
+password.fill(user1);
+}
+
+Empty Methods:Manual and Automation 
+Playwright Script
+
+And('User clicks on Login button')
+{
+const login=page.locator('');
+password.click();
+}
+
+
+// When - Enter username
+When('the user enters username {string}', async function (username: string) {
+
+    await page.locator('#user-name').fill(username);
+
+});
+
+ScenarioOutLine
+Hooks 
