@@ -70,3 +70,40 @@ When('the user enters username {string}', async function (username: string) {
 
 ScenarioOutLine
 Hooks 
+Epic sadface: Username and password do not match any user in this service
+Epic sadface: Password is required
+Epic sadface: Username is required
+
+https://www.opencart.com/
+https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+
+Quality Thought:Ramana Soft 
+JD:Job Description
+Role 
+Qualification 
+Technology 
+Experience:5Y:3Y 
+Package 
+Location
+WorkMode
+Notice Period:Immediate 1M 2M 3M 6M 
+Company
+Employment Type: Full Time, Permanent/Contract 
+Key Skills
+HR:
+
+Total Experience:
+Relevant Playwright:
+Current CTC:5L
+Expected CTC:8L 
+Notice Period:
+Current Location:Hyd 
+Re-Locate:
+ 
+100+
+ATS:Software:Key Words
+agile agile development automating automation automation testing communication and interpersonal skills playwright test automation web applications
+ 
+100%->10->
+99%
+98%
