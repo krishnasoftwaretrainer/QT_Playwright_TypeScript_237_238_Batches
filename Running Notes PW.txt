@@ -783,7 +783,67 @@ NID=CvIBCAESpAEBM9Aglwri5jVsYKM72gv9ORl1epU24Osw8GdpvRDGGqfu2ha6rBtt0kgBP_T7Lsjz
 Pagination
 Filtering 
 Sorting 
+CI/CD:Cloud Team 
+-----
+Continues Integration and Continues Delivery/Deployment
 
+Developers and QA 
+
+156V->100LOC  
+157V->100LOC+30LOC=130LOC  
+158V->130LOC+20LOC=150LOC 
+159V 
+160V 
+161V 
+
+10TC->TS 
+20TC->TS 
+TS+TS->
+
+Registration->TS 
+Login->TS 
+
+Registration+Login 
+ 
+ Environments:
+ -----
+ Development Env 
+ QA Env 
+ UAT Env 
+ Production/Client Env 
+ 
+PipeLine:
+
+Local Machine:
+
+Sprint1:10Req->QA->Cloud->Production
+Cloud Repository:Github
+
+Dev Team and QA Team:Same Github Account 
+CI/CD Tool:GithubActions or Jenkins
+
+Write/Develop Automation Script[Local Machine]
+Run/Execute Automation Script[Local Machine]
+Push/Update Automation Script[Cloud Repo]
+Analysis the Test Reports
+
+Git:Version Control
+Repo:5ATE[CRUD] 
+https://git-scm.com/install/windows
+
+GitHub:Cloud Repo[Memory]->Address/Link 
+Upload[Push] and Download[Pull]
+CLI:
+UI:
+
+GithubActions:CI/CD Tool 
+
+
+Jenkins
+
+
+Selenium:11:Third Party:10
+Playwright:
 
 
 
