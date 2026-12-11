@@ -1,0 +1,259 @@
+
+HP@KRISHNA-HP-LAPTOP UCRT64 ~
+$ cd "D:\GitSamp"
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp
+$ git status
+fatal: not a git repository (or any of the parent directories): .git
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp
+$ ls -a
+./  ../  test1.txt
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp
+$ git init
+Initialized empty Git repository in D:/GitSamp/.git/
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ ls -a
+./  ../  .git/  test1.txt
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        test1.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        test1.txt
+        test2.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git add .
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working direct
+ory)
+        modified:   test1.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   test1.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        test3.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   test1.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        test3.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git add .
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+        new file:   test3.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   test1.txt
+        new file:   test2.txt
+        new file:   test3.txt
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    test3.txt
+
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git commit -m "Two Filles"
+[master (root-commit) 4de7a26] Two Filles
+ 3 files changed, 4 insertions(+)
+ create mode 100644 test1.txt
+ create mode 100644 test2.txt
+ create mode 100644 test3.txt
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git config –-list
+error: key does not contain a section: –-list
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git config –list
+error: key does not contain a section: –list
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git config –-list
+error: key does not contain a section: –-list
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git config list
+diff.astextplain.textconv=astextplain
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+filter.lfs.required=true
+http.sslbackend=schannel
+core.autocrlf=true
+core.fscache=true
+core.symlinks=false
+pull.rebase=false
+credential.helper=manager
+credential.https://dev.azure.com.usehttppath=true
+init.defaultbranch=master
+filter.lfs.required=true
+filter.lfs.clean=git-lfs clean -- %f
+filter.lfs.smudge=git-lfs smudge -- %f
+filter.lfs.process=git-lfs filter-process
+user.name=QAKRISHNA
+user.email=krishnasoftwaretrainer@gmail.com
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git remote add origin https://github.com/krishnasoftwaretrainer/238batchgit.git
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git remote -v
+origin  https://github.com/krishnasoftwaretrainer/238batchgit.git (fetch)
+origin  https://github.com/krishnasoftwaretrainer/238batchgit.git (push)
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git push -u origin master
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (5/5), 383 bytes | 383.00 KiB/s, done.
+Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/krishnasoftwaretrainer/238batchgit.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git add .
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git commit -m "2nd time"
+[master 397238c] 2nd time
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ delete mode 100644 test3.txt
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git push -u origin master
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 301 bytes | 301.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/krishnasoftwaretrainer/238batchgit.git
+   4de7a26..397238c  master -> master
+branch 'master' set up to track 'origin/master'.
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git add .
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git commit -m "3rd time"
+[master 76de7ea] 3rd time
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$ git push -u origin master
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 309 bytes | 309.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/krishnasoftwaretrainer/238batchgit.git
+   397238c..76de7ea  master -> master
+branch 'master' set up to track 'origin/master'.
+
+HP@KRISHNA-HP-LAPTOP UCRT64 /d/GitSamp (master)
+$

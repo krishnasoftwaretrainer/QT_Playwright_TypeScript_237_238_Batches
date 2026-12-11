@@ -1,0 +1,89 @@
+https://www.jenkins.io/download/#downloading-jenkins
+
+Then open Jenkins in your browser:
+http://localhost:8080
+
+Add a Jenkinsfile to your project
+
+------------------------
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out the source code'
+                checkout scm
+            }
+        }
+
+        stage('Check Environment') {
+            steps {
+                bat 'node --version'
+                bat 'npm --version'
+                bat 'git --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm ci'
+            }
+        }
+
+        stage('Install Playwright Browser') {
+            steps {
+                bat 'npx playwright install chromium'
+            }
+        }
+
+        stage('Run Playwright Tests') {
+            steps {
+                bat 'npx playwright test'
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts(
+                artifacts: 'playwright-report/**,test-results/**',
+                allowEmptyArchive: true,
+                fingerprint: true
+            )
+        }
+
+        success {
+            echo 'Playwright tests passed.'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check the Console Output and test artifacts.'
+        }
+    }
+}
+=====================
+Push the Jenkinsfile to GitHub
+From your VS Code terminal, run:
+git add Jenkinsfile
+git commit -m "Add Jenkins pipeline for Playwright tests"
+git push
+
+
+Refresh your GitHub repository. You should now see Jenkinsfile at the root.
+
+Open Jenkins:
+http://localhost:8080
+
+------------
+Install the HTML Publisher plugin
+To view the HTML report directly inside Jenkins, rather than only downloading it:
+1. Open Manage Jenkins → Plugins.
+2. Select the Available plugins section (the exact tab name can vary by Jenkins version).
+3. Search for HTML Publisher.
+4. Install the plugin and restart Jenkins if requested.
+--------
